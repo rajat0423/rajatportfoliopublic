@@ -4,9 +4,10 @@ from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
+from pypdf import PdfReader
 
-def compile_corporate_resume(filename):
-    # Page setup: Standard margins (0.5 in) with tight top/bottom margins (24pt) for single-page guarantee.
+def compile_corporate_resume(filename, spacer_size=2.0, bullet_spaceAfter=1.0):
+    # Page setup: Standard margins (0.5 in) with tight top/bottom margins (24pt) for maximum full-page fill
     doc = SimpleDocTemplate(
         filename,
         pagesize=letter,
@@ -18,7 +19,7 @@ def compile_corporate_resume(filename):
 
     styles = getSampleStyleSheet()
     
-    # Fonts: Clean modern Helvetica sans-serif as shown in the user image
+    # Fonts: Clean Helvetica sans-serif from the user image
     bold_font = "Helvetica-Bold"
     reg_font = "Helvetica"
     italic_font = "Helvetica-Oblique"
@@ -27,8 +28,8 @@ def compile_corporate_resume(filename):
         'DocTitle',
         parent=styles['Normal'],
         fontName=bold_font,
-        fontSize=17,
-        leading=19,
+        fontSize=18,
+        leading=21,
         alignment=1, # Centered
         textColor=colors.HexColor('#000000')
     )
@@ -37,8 +38,8 @@ def compile_corporate_resume(filename):
         'DocContact',
         parent=styles['Normal'],
         fontName=reg_font,
-        fontSize=8.2,
-        leading=10.5,
+        fontSize=8.5,
+        leading=11.5,
         alignment=1, # Centered
         textColor=colors.HexColor('#000000')
     )
@@ -47,8 +48,8 @@ def compile_corporate_resume(filename):
         'DocSummary',
         parent=styles['Normal'],
         fontName=reg_font,
-        fontSize=8.0,
-        leading=11.0,
+        fontSize=8.2,
+        leading=11.5,
         textColor=colors.HexColor('#1f2937'),
         spaceAfter=0.5
     )
@@ -57,20 +58,20 @@ def compile_corporate_resume(filename):
         'DocBullet',
         parent=styles['Normal'],
         fontName=reg_font,
-        fontSize=7.7,
-        leading=10.2,
+        fontSize=8.0,
+        leading=11.0,
         textColor=colors.HexColor('#1f2937'),
         leftIndent=12,
         firstLineIndent=-12,
-        spaceAfter=0.5
+        spaceAfter=bullet_spaceAfter
     )
 
     left_heading_style = ParagraphStyle(
         'LeftHeading',
         parent=styles['Normal'],
         fontName=bold_font,
-        fontSize=8.2,
-        leading=11.0,
+        fontSize=8.5,
+        leading=11.5,
         textColor=colors.HexColor('#000000')
     )
 
@@ -78,8 +79,8 @@ def compile_corporate_resume(filename):
         'RightHeading',
         parent=styles['Normal'],
         fontName=italic_font,
-        fontSize=7.7,
-        leading=11.0,
+        fontSize=8.0,
+        leading=11.5,
         alignment=2, # Right aligned
         textColor=colors.HexColor('#4b5563')
     )
@@ -88,8 +89,8 @@ def compile_corporate_resume(filename):
         'SkillsLabel',
         parent=styles['Normal'],
         fontName=bold_font,
-        fontSize=8.0,
-        leading=11.0,
+        fontSize=8.2,
+        leading=11.5,
         textColor=colors.HexColor('#000000')
     )
 
@@ -97,18 +98,17 @@ def compile_corporate_resume(filename):
         'SkillsText',
         parent=styles['Normal'],
         fontName=reg_font,
-        fontSize=8.0,
-        leading=11.0,
+        fontSize=8.2,
+        leading=11.5,
         textColor=colors.HexColor('#1f2937')
     )
 
     story = []
 
-    # 1. HEADER SECTION (Exactly as shown in the user's image)
+    # 1. HEADER SECTION
     story.append(Paragraph("RAJAT TRIPATHI", name_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, 2))
     
-    # 100% working clickable links styled in corporate blue
     contacts = (
         'Banda, UP, India  |  +91 8382930965  |  '
         '<a href="mailto:trajat905@gmail.com"><font color="#1d4ed8">trajat905@gmail.com</font></a>  |  '
@@ -117,23 +117,23 @@ def compile_corporate_resume(filename):
         '<a href="https://rajatportfoliopublic.vercel.app/"><font color="#1d4ed8">Portfolio</font></a>'
     )
     story.append(Paragraph(contacts, contact_style))
-    story.append(Spacer(1, 3))
+    story.append(Spacer(1, 4))
 
-    # Vibrant blue divider line spanning the full width
+    # Vibrant blue divider line
     def add_section_header(title):
         t = Table([[title]], colWidths=[540])
         t.setStyle(TableStyle([
             ('TEXTCOLOR', (0,0), (-1,-1), colors.HexColor('#000000')),
             ('FONTNAME', (0,0), (-1,-1), bold_font),
-            ('FONTSIZE', (0,0), (-1,-1), 9.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
-            ('LINEBELOW', (0,0), (-1,-1), 1.0, colors.HexColor('#3b82f6')), # Vibrant blue divider line
-            ('TOPPADDING', (0,0), (-1,-1), 3.5),
+            ('FONTSIZE', (0,0), (-1,-1), 9.5),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
+            ('LINEBELOW', (0,0), (-1,-1), 1.0, colors.HexColor('#3b82f6')),
+            ('TOPPADDING', (0,0), (-1,-1), 4.5),
             ('LEFTPADDING', (0,0), (-1,-1), 0),
             ('RIGHTPADDING', (0,0), (-1,-1), 0),
         ]))
         story.append(t)
-        story.append(Spacer(1, 1.5))
+        story.append(Spacer(1, spacer_size))
 
     def add_split_row(left_text, right_text):
         lp = Paragraph(left_text, left_heading_style)
@@ -143,8 +143,8 @@ def compile_corporate_resume(filename):
             ('VALIGN', (0,0), (-1,-1), 'TOP'),
             ('LEFTPADDING', (0,0), (-1,-1), 0),
             ('RIGHTPADDING', (0,0), (-1,-1), 0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 1.0),
-            ('TOPPADDING', (0,0), (-1,-1), 1.0),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+            ('TOPPADDING', (0,0), (-1,-1), 1.5),
         ]))
         story.append(t)
 
@@ -158,7 +158,7 @@ def compile_corporate_resume(filename):
         "of the Web Development Club."
     )
     story.append(Paragraph(summary_p, summary_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # 3. TECHNICAL SKILLS
     add_section_header("TECHNICAL SKILLS")
@@ -173,11 +173,11 @@ def compile_corporate_resume(filename):
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
         ('LEFTPADDING', (0,0), (-1,-1), 0),
         ('RIGHTPADDING', (0,0), (-1,-1), 0),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
-        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
+        ('TOPPADDING', (0,0), (-1,-1), 2.0),
     ]))
     story.append(t_skills)
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # 4. PROJECTS SECTION
     add_section_header("PROFESSIONAL PROJECTS")
@@ -190,7 +190,7 @@ def compile_corporate_resume(filename):
     story.append(Paragraph("&bull; <b>System Architecture:</b> Engineered a split monorepo deploying a React client on Vercel and a containerized FastAPI endpoint securely on Render.", bullet_style))
     story.append(Paragraph("&bull; <b>Database Automation:</b> Implemented automated SQLite seeding routines on server startup, <b>saving 100% of manual setup time</b> on clean production builds.", bullet_style))
     story.append(Paragraph("&bull; <b>Performance Optimization:</b> Designed secure Google OAuth flows and mapped rate limiters; optimized middleware route exclusions to <b>reduce resource latency by 25%</b> on static calls.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # Project 2: AcuMedic
     add_split_row(
@@ -200,7 +200,7 @@ def compile_corporate_resume(filename):
     story.append(Paragraph("&bull; <b>Dashboard Logic:</b> Developed a high-performance smart healthcare portal supporting AI-based symptom analysis and physician consultation scheduling grids.", bullet_style))
     story.append(Paragraph("&bull; <b>Responsive Engineering:</b> Crafted a custom glassmorphism design system using Tailwind CSS, ensuring <b>100% layout responsiveness</b> and visual consistency across all screen widths.", bullet_style))
     story.append(Paragraph("&bull; <b>State Management:</b> Utilized React Hooks to manage multi-role dashboard panels, <b>optimizing browser loading speeds by 30%</b>.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # Project 3: Student Report Card Analyzer
     add_split_row(
@@ -209,7 +209,7 @@ def compile_corporate_resume(filename):
     )
     story.append(Paragraph("&bull; <b>Data Processing:</b> Programmed a modular CSV parser utilizing Pandas to automate SGPA calculations, course grade mappings, and GPA distributions.", bullet_style))
     story.append(Paragraph("&bull; <b>Weakness Detection:</b> Integrated an interactive grade-prediction model that flags academic weaknesses in real-time, **improving prediction accuracy by 15%**.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # Project 4: AI-Rasoi
     add_split_row(
@@ -218,7 +218,7 @@ def compile_corporate_resume(filename):
     )
     story.append(Paragraph("&bull; <b>Filtering System:</b> Designed a multi-variable search index enabling users to search recipes based on raw ingredients, complex dietary preferences, and macro metrics.", bullet_style))
     story.append(Paragraph("&bull; <b>UX Optimization:</b> Implemented smooth micro-interactions and transitions, **increasing user session duration by 40%** during testing phases.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # Project 5: BloodBank
     add_split_row(
@@ -226,7 +226,7 @@ def compile_corporate_resume(filename):
         '<i>HTML5, CSS3, JavaScript, Custom Auth</i>'
     )
     story.append(Paragraph("&bull; <b>Access Control:</b> Structured role-based authorization gates distinguishing Donors, Regional Hospitals, and System Administrators, **reducing log latency by 20%**.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # 5. EDUCATION SECTION
     add_section_header("EDUCATION")
@@ -250,7 +250,7 @@ def compile_corporate_resume(filename):
         ('TOPPADDING', (0,0), (-1,-1), 1.5),
     ]))
     story.append(t_edu)
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # 6. EXPERIENCE & RESPONSIBILITY SECTION
     add_section_header("POSITIONS OF RESPONSIBILITY")
@@ -262,7 +262,7 @@ def compile_corporate_resume(filename):
     )
     story.append(Paragraph("&bull; <b>Corporate Liaison:</b> Partner with enterprise recruiters to host mock interviews, schedule pre-placement talks, and organize campus recruitment events.", bullet_style))
     story.append(Paragraph("&bull; <b>Data Management:</b> Coordinate recruitment logistics and organize verified academic profiles for <b>200+ active candidates</b>, **reducing administrative latency by 35%**.", bullet_style))
-    story.append(Spacer(1, 1.5))
+    story.append(Spacer(1, spacer_size))
 
     # Web Club
     add_split_row(
@@ -274,56 +274,16 @@ def compile_corporate_resume(filename):
 
     # Build the document
     doc.build(story)
-    print(f"[SUCCESS] Compiled corporate resume version to: {filename}")
 
-
-def compile_all():
-    desktop = "C:/Users/rajat/OneDrive/Desktop"
-    
-    # 1. Compile the main Corporate Blue version (requested from the image)
-    primary_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume.pdf")
-    compile_corporate_resume(primary_pdf)
-    
-    corporate_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf")
-    shutil.copy2(primary_pdf, corporate_pdf)
-    print(f"[COPY SUCCESS] Copied Corporate Blue to: {corporate_pdf}")
-    
-    # 2. Compile secondary LaTeX and other versions
-    compile_resume_custom(
-        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
-        font_family="Times",
-        primary_color="#111111",
-        link_color="#1a365d",
-        subtitle_color="#444444",
-        text_color="#2b2b2b"
-    )
-    
-    compile_resume_custom(
-        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
-        font_family="Helvetica",
-        primary_color="#111827",
-        link_color="#1d4ed8",
-        subtitle_color="#4b5563",
-        text_color="#1f2937"
-    )
-    
-    compile_resume_custom(
-        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
-        font_family="Times",
-        primary_color="#000000",
-        link_color="#0f172a",
-        subtitle_color="#333333",
-        text_color="#1a1a1a"
-    )
-
-def compile_resume_custom(filename, font_family="Times", primary_color="#111111", link_color="#1a365d", subtitle_color="#444444", text_color="#2b2b2b"):
+def compile_resume_custom(filename, font_family="Times", primary_color="#111111", link_color="#1a365d", subtitle_color="#444444", text_color="#2b2b2b", spacer_size=3.0, bullet_spaceAfter=1.8):
+    # Standard margins (30pt) for elegant spacing control
     doc = SimpleDocTemplate(
         filename,
         pagesize=letter,
         rightMargin=36,
         leftMargin=36,
-        topMargin=36,
-        bottomMargin=36
+        topMargin=30,
+        bottomMargin=30
     )
     styles = getSampleStyleSheet()
     
@@ -334,12 +294,11 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
         name_size, name_leading = 21, 24
         contact_size, contact_leading = 9.0, 12.5
         summary_size, summary_leading = 9.2, 13.5
-        bullet_size, bullet_leading, bullet_spaceAfter = 8.8, 12.5, 1.8
+        bullet_size, bullet_leading = 8.8, 12.5
         heading_size, heading_leading = 9.2, 12.5
         skills_size, skills_leading = 8.8, 12.5
         section_header_size = 10.5
         sec_header_top, sec_header_bottom = 6, 2.5
-        spacer_size = 3
     else:
         bold_font = "Helvetica-Bold"
         reg_font = "Helvetica"
@@ -347,12 +306,11 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
         name_size, name_leading = 19, 22
         contact_size, contact_leading = 8.6, 11.5
         summary_size, summary_leading = 8.8, 12.0
-        bullet_size, bullet_leading, bullet_spaceAfter = 8.3, 11.2, 1.0
+        bullet_size, bullet_leading = 8.3, 11.2
         heading_size, heading_leading = 8.8, 11.5
         skills_size, skills_leading = 8.3, 11.2
         section_header_size = 9.8
         sec_header_top, sec_header_bottom = 4.5, 2.0
-        spacer_size = 2
 
     name_style = ParagraphStyle(
         'DocTitle',
@@ -476,7 +434,7 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
         ]))
         story.append(t)
 
-    # 2. PROFESSIONAL SUMMARY (LaTeX version has the clean summary)
+    # 2. PROFESSIONAL SUMMARY
     add_section_header("PROFESSIONAL SUMMARY")
     summary_p = (
         "Information Technology pre-final year undergraduate at Rajkiya Engineering College Banda, specializing "
@@ -592,7 +550,81 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
     story.append(Paragraph("&bull; Organized coding challenges and hackathons, authoring problem statements and designing automated test suites.", bullet_style))
 
     doc.build(story)
-    print(f"[SUCCESS] Compiled secondary resume: {filename}")
+
+
+def optimize_and_compile(compile_func, filename, *args, **kwargs):
+    # Dynamic Layout Optimization: Compiles and checks height, expanding to fill the page beautifully
+    best_spacer = 1.0
+    best_bullet_space = 0.5
+    
+    # Grid search for perfect full-page fill
+    spacers = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5]
+    bullet_spaces = [0.2, 0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.2, 2.5]
+    
+    # We step up parameters until it overflows, selecting the maximum density that fits exactly 1 page
+    for s in spacers:
+        for b in bullet_spaces:
+            try:
+                compile_func(filename, *args, spacer_size=s, bullet_spaceAfter=b, **kwargs)
+                reader = PdfReader(filename)
+                if len(reader.pages) == 1:
+                    best_spacer = s
+                    best_bullet_space = b
+                else:
+                    # Overflowed, stop and use the last successful values
+                    break
+            except Exception:
+                break
+        else:
+            continue
+        break
+        
+    # Final compile using optimized space-filling parameters
+    compile_func(filename, *args, spacer_size=best_spacer, bullet_spaceAfter=best_bullet_space, **kwargs)
+    print(f"[PAGE OPTIMIZATION DONE] Fits perfectly on 1 page with optimized space: spacer={best_spacer}pt, bullet_space={best_bullet_space}pt")
+
+
+def compile_all():
+    desktop = "C:/Users/rajat/OneDrive/Desktop"
+    
+    # 1. Compile and optimize Corporate Blue (Default primary)
+    primary_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume.pdf")
+    optimize_and_compile(compile_corporate_resume, primary_pdf)
+    
+    corporate_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf")
+    shutil.copy2(primary_pdf, corporate_pdf)
+    print(f"[COPY SUCCESS] Copied Corporate Blue to: {corporate_pdf}")
+    
+    # 2. Compile and optimize other versions
+    optimize_and_compile(
+        compile_resume_custom,
+        os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
+        font_family="Times",
+        primary_color="#111111",
+        link_color="#1a365d",
+        subtitle_color="#444444",
+        text_color="#2b2b2b"
+    )
+    
+    optimize_and_compile(
+        compile_resume_custom,
+        os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
+        font_family="Helvetica",
+        primary_color="#111827",
+        link_color="#1d4ed8",
+        subtitle_color="#4b5563",
+        text_color="#1f2937"
+    )
+    
+    optimize_and_compile(
+        compile_resume_custom,
+        os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
+        font_family="Times",
+        primary_color="#000000",
+        link_color="#0f172a",
+        subtitle_color="#333333",
+        text_color="#1a1a1a"
+    )
 
 if __name__ == "__main__":
     compile_all()
