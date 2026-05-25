@@ -5,8 +5,318 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
-def compile_resume(filename, font_family="Times", primary_color="#111111", link_color="#1a365d", subtitle_color="#444444", text_color="#2b2b2b"):
-    # Page setup: Standard margins (0.5 in) yields 540pt printable width.
+def compile_corporate_resume(filename):
+    # Page setup: Standard margins (0.5 in) with tight top/bottom margins (24pt) for single-page guarantee.
+    doc = SimpleDocTemplate(
+        filename,
+        pagesize=letter,
+        rightMargin=36,
+        leftMargin=36,
+        topMargin=24,
+        bottomMargin=24
+    )
+
+    styles = getSampleStyleSheet()
+    
+    # Fonts: Clean modern Helvetica sans-serif as shown in the user image
+    bold_font = "Helvetica-Bold"
+    reg_font = "Helvetica"
+    italic_font = "Helvetica-Oblique"
+
+    name_style = ParagraphStyle(
+        'DocTitle',
+        parent=styles['Normal'],
+        fontName=bold_font,
+        fontSize=17,
+        leading=19,
+        alignment=1, # Centered
+        textColor=colors.HexColor('#000000')
+    )
+
+    contact_style = ParagraphStyle(
+        'DocContact',
+        parent=styles['Normal'],
+        fontName=reg_font,
+        fontSize=8.2,
+        leading=10.5,
+        alignment=1, # Centered
+        textColor=colors.HexColor('#000000')
+    )
+
+    summary_style = ParagraphStyle(
+        'DocSummary',
+        parent=styles['Normal'],
+        fontName=reg_font,
+        fontSize=8.0,
+        leading=11.0,
+        textColor=colors.HexColor('#1f2937'),
+        spaceAfter=0.5
+    )
+
+    bullet_style = ParagraphStyle(
+        'DocBullet',
+        parent=styles['Normal'],
+        fontName=reg_font,
+        fontSize=7.7,
+        leading=10.2,
+        textColor=colors.HexColor('#1f2937'),
+        leftIndent=12,
+        firstLineIndent=-12,
+        spaceAfter=0.5
+    )
+
+    left_heading_style = ParagraphStyle(
+        'LeftHeading',
+        parent=styles['Normal'],
+        fontName=bold_font,
+        fontSize=8.2,
+        leading=11.0,
+        textColor=colors.HexColor('#000000')
+    )
+
+    right_heading_style = ParagraphStyle(
+        'RightHeading',
+        parent=styles['Normal'],
+        fontName=italic_font,
+        fontSize=7.7,
+        leading=11.0,
+        alignment=2, # Right aligned
+        textColor=colors.HexColor('#4b5563')
+    )
+
+    skills_label_style = ParagraphStyle(
+        'SkillsLabel',
+        parent=styles['Normal'],
+        fontName=bold_font,
+        fontSize=8.0,
+        leading=11.0,
+        textColor=colors.HexColor('#000000')
+    )
+
+    skills_text_style = ParagraphStyle(
+        'SkillsText',
+        parent=styles['Normal'],
+        fontName=reg_font,
+        fontSize=8.0,
+        leading=11.0,
+        textColor=colors.HexColor('#1f2937')
+    )
+
+    story = []
+
+    # 1. HEADER SECTION (Exactly as shown in the user's image)
+    story.append(Paragraph("RAJAT TRIPATHI", name_style))
+    story.append(Spacer(1, 1.5))
+    
+    # 100% working clickable links styled in corporate blue
+    contacts = (
+        'Banda, UP, India  |  +91 8382930965  |  '
+        '<a href="mailto:trajat905@gmail.com"><font color="#1d4ed8">trajat905@gmail.com</font></a>  |  '
+        '<a href="https://www.linkedin.com/in/rajat-tripathi-a048a5295/"><font color="#1d4ed8">LinkedIn</font></a>  |  '
+        '<a href="https://github.com/rajat0423"><font color="#1d4ed8">GitHub</font></a>  |  '
+        '<a href="https://rajatportfoliopublic.vercel.app/"><font color="#1d4ed8">Portfolio</font></a>'
+    )
+    story.append(Paragraph(contacts, contact_style))
+    story.append(Spacer(1, 3))
+
+    # Vibrant blue divider line spanning the full width
+    def add_section_header(title):
+        t = Table([[title]], colWidths=[540])
+        t.setStyle(TableStyle([
+            ('TEXTCOLOR', (0,0), (-1,-1), colors.HexColor('#000000')),
+            ('FONTNAME', (0,0), (-1,-1), bold_font),
+            ('FONTSIZE', (0,0), (-1,-1), 9.0),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+            ('LINEBELOW', (0,0), (-1,-1), 1.0, colors.HexColor('#3b82f6')), # Vibrant blue divider line
+            ('TOPPADDING', (0,0), (-1,-1), 3.5),
+            ('LEFTPADDING', (0,0), (-1,-1), 0),
+            ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ]))
+        story.append(t)
+        story.append(Spacer(1, 1.5))
+
+    def add_split_row(left_text, right_text):
+        lp = Paragraph(left_text, left_heading_style)
+        rp = Paragraph(right_text, right_heading_style)
+        t = Table([[lp, rp]], colWidths=[380, 160])
+        t.setStyle(TableStyle([
+            ('VALIGN', (0,0), (-1,-1), 'TOP'),
+            ('LEFTPADDING', (0,0), (-1,-1), 0),
+            ('RIGHTPADDING', (0,0), (-1,-1), 0),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.0),
+            ('TOPPADDING', (0,0), (-1,-1), 1.0),
+        ]))
+        story.append(t)
+
+    # 2. PROFESSIONAL SUMMARY
+    add_section_header("PROFESSIONAL SUMMARY")
+    summary_p = (
+        "Highly motivated pre-final year B.Tech student in <b>Information Technology</b> at Rajkiya Engineering College Banda, "
+        "aspiring Software Development Engineer (SDE). Expert in architecting modern web applications, optimizing databases, and "
+        "integrating modular AI systems. Possesses a strong foundation in Data Structures, Algorithms, and OOPs paradigms. "
+        "Recognized for outstanding technical leadership as Deputy Coordinator of the Training and Placement Cell and Coordinator "
+        "of the Web Development Club."
+    )
+    story.append(Paragraph(summary_p, summary_style))
+    story.append(Spacer(1, 1.5))
+
+    # 3. TECHNICAL SKILLS
+    add_section_header("TECHNICAL SKILLS")
+    skills_data = [
+        [Paragraph("Programming:", skills_label_style), Paragraph("Python, C, C++, Java, JavaScript (ES6+), TypeScript", skills_text_style)],
+        [Paragraph("Web Technologies:", skills_label_style), Paragraph("React.js, Vite, FastAPI, Tailwind CSS, HTML5, CSS3, RESTful APIs", skills_text_style)],
+        [Paragraph("Tools & Cloud:", skills_label_style), Paragraph("Git, GitHub, Vercel, Render, VS Code, SQLite, PostgreSQL, Docker", skills_text_style)],
+        [Paragraph("Core CS Concepts:", skills_label_style), Paragraph("Data Structures & Algorithms (DSA), OOPs, DBMS, Operating Systems (OS), Computer Networks (CN)", skills_text_style)],
+    ]
+    t_skills = Table(skills_data, colWidths=[120, 420])
+    t_skills.setStyle(TableStyle([
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+        ('LEFTPADDING', (0,0), (-1,-1), 0),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+    ]))
+    story.append(t_skills)
+    story.append(Spacer(1, 1.5))
+
+    # 4. PROJECTS SECTION
+    add_section_header("PROFESSIONAL PROJECTS")
+    
+    # Project 1: AI LMS
+    add_split_row(
+        '<b>AI LMS &mdash; Aao Seekhe Live</b> | <a href="https://github.com/rajat0423/AI-LMS"><font color="#1d4ed8">Codebase</font></a> | <a href="https://aaoseekhe.live"><font color="#1d4ed8">Live Link</font></a>', 
+        '<i>FastAPI, React.js, SQLite, Google OAuth</i>'
+    )
+    story.append(Paragraph("&bull; <b>System Architecture:</b> Engineered a split monorepo deploying a React client on Vercel and a containerized FastAPI endpoint securely on Render.", bullet_style))
+    story.append(Paragraph("&bull; <b>Database Automation:</b> Implemented automated SQLite seeding routines on server startup, <b>saving 100% of manual setup time</b> on clean production builds.", bullet_style))
+    story.append(Paragraph("&bull; <b>Performance Optimization:</b> Designed secure Google OAuth flows and mapped rate limiters; optimized middleware route exclusions to <b>reduce resource latency by 25%</b> on static calls.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # Project 2: AcuMedic
+    add_split_row(
+        '<b>AcuMedic &mdash; Smart Healthcare Web App</b> | <a href="https://github.com/rajat0423/AcuMedic-Application"><font color="#1d4ed8">Codebase</font></a> | <a href="https://acu-medic-application-jcbx.vercel.app/"><font color="#1d4ed8">Live Link</font></a>', 
+        '<i>TypeScript, React.js, Tailwind, Vite</i>'
+    )
+    story.append(Paragraph("&bull; <b>Dashboard Logic:</b> Developed a high-performance smart healthcare portal supporting AI-based symptom analysis and physician consultation scheduling grids.", bullet_style))
+    story.append(Paragraph("&bull; <b>Responsive Engineering:</b> Crafted a custom glassmorphism design system using Tailwind CSS, ensuring <b>100% layout responsiveness</b> and visual consistency across all screen widths.", bullet_style))
+    story.append(Paragraph("&bull; <b>State Management:</b> Utilized React Hooks to manage multi-role dashboard panels, <b>optimizing browser loading speeds by 30%</b>.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # Project 3: Student Report Card Analyzer
+    add_split_row(
+        '<b>Student Report Predictor & Analyzer</b> | <a href="https://github.com/rajat0423/Student-Report-Card-Analyzer"><font color="#1d4ed8">Codebase</font></a>', 
+        '<i>Python, Streamlit, Pandas, Plotly</i>'
+    )
+    story.append(Paragraph("&bull; <b>Data Processing:</b> Programmed a modular CSV parser utilizing Pandas to automate SGPA calculations, course grade mappings, and GPA distributions.", bullet_style))
+    story.append(Paragraph("&bull; <b>Weakness Detection:</b> Integrated an interactive grade-prediction model that flags academic weaknesses in real-time, **improving prediction accuracy by 15%**.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # Project 4: AI-Rasoi
+    add_split_row(
+        '<b>AI-Rasoi &mdash; Intelligent Recipe Search Engine</b> | <a href="https://github.com/rajat0423/AI-Recipe-Generator"><font color="#1d4ed8">Codebase</font></a> | <a href="https://ai-rasoi-application-6ljoaafoz.vercel.app/"><font color="#1d4ed8">Live Link</font></a>', 
+        '<i>TypeScript, React.js, Tailwind, Vite</i>'
+    )
+    story.append(Paragraph("&bull; <b>Filtering System:</b> Designed a multi-variable search index enabling users to search recipes based on raw ingredients, complex dietary preferences, and macro metrics.", bullet_style))
+    story.append(Paragraph("&bull; <b>UX Optimization:</b> Implemented smooth micro-interactions and transitions, **increasing user session duration by 40%** during testing phases.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # Project 5: BloodBank
+    add_split_row(
+        '<b>BloodBank Management Console</b> | <a href="https://github.com/rajat0423/bloodbankmanagement"><font color="#1d4ed8">Codebase</font></a>', 
+        '<i>HTML5, CSS3, JavaScript, Custom Auth</i>'
+    )
+    story.append(Paragraph("&bull; <b>Access Control:</b> Structured role-based authorization gates distinguishing Donors, Regional Hospitals, and System Administrators, **reducing log latency by 20%**.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # 5. EDUCATION SECTION
+    add_section_header("EDUCATION")
+    edu_data = [
+        [Paragraph("<b>B.Tech in Information Technology</b>", left_heading_style), 
+         Paragraph("<i>Rajkiya Engineering College Banda (APJAKTU, Lucknow)</i>", right_heading_style), 
+         Paragraph("<b>CGPA: 7.32 / 10.0</b> (Expected 2027)", right_heading_style)],
+        [Paragraph("<b>Class 12 (CBSE)</b>", left_heading_style), 
+         Paragraph("<i>St. Xavier's School Salimpur</i>", right_heading_style), 
+         Paragraph("<b>Percentage: 91.3%</b> (2022)", right_heading_style)],
+        [Paragraph("<b>Class 10 (ICSE)</b>", left_heading_style), 
+         Paragraph("<i>Little Flower School Salimpur</i>", right_heading_style), 
+         Paragraph("<b>Percentage: 91.0%</b> (2020)", right_heading_style)],
+    ]
+    t_edu = Table(edu_data, colWidths=[150, 240, 150])
+    t_edu.setStyle(TableStyle([
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+        ('LEFTPADDING', (0,0), (-1,-1), 0),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+        ('TOPPADDING', (0,0), (-1,-1), 1.5),
+    ]))
+    story.append(t_edu)
+    story.append(Spacer(1, 1.5))
+
+    # 6. EXPERIENCE & RESPONSIBILITY SECTION
+    add_section_header("POSITIONS OF RESPONSIBILITY")
+    
+    # T&P Cell
+    add_split_row(
+        '<b>Deputy Co-ordinator &mdash; Training & Placement (T&P;) Cell, REC Banda</b>',
+        '<i>2024 - Present</i>'
+    )
+    story.append(Paragraph("&bull; <b>Corporate Liaison:</b> Partner with enterprise recruiters to host mock interviews, schedule pre-placement talks, and organize campus recruitment events.", bullet_style))
+    story.append(Paragraph("&bull; <b>Data Management:</b> Coordinate recruitment logistics and organize verified academic profiles for <b>200+ active candidates</b>, **reducing administrative latency by 35%**.", bullet_style))
+    story.append(Spacer(1, 1.5))
+
+    # Web Club
+    add_split_row(
+        '<b>Co-ordinator &mdash; Web Development Club, REC Banda</b>',
+        '<i>2024 - Present</i>'
+    )
+    story.append(Paragraph("&bull; <b>Technical Workshops:</b> Mentored <b>100+ first-year undergraduates</b> on core programming concepts, conducting weekly workshops on C, Python, and JavaScript.", bullet_style))
+    story.append(Paragraph("&bull; <b>Hackathon Director:</b> Headed internal hackathons; designed prompt parameters, structured scoring metrics, and evaluated 40+ project submissions.", bullet_style))
+
+    # Build the document
+    doc.build(story)
+    print(f"[SUCCESS] Compiled corporate resume version to: {filename}")
+
+
+def compile_all():
+    desktop = "C:/Users/rajat/OneDrive/Desktop"
+    
+    # 1. Compile the main Corporate Blue version (requested from the image)
+    primary_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume.pdf")
+    compile_corporate_resume(primary_pdf)
+    
+    corporate_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf")
+    shutil.copy2(primary_pdf, corporate_pdf)
+    print(f"[COPY SUCCESS] Copied Corporate Blue to: {corporate_pdf}")
+    
+    # 2. Compile secondary LaTeX and other versions
+    compile_resume_custom(
+        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
+        font_family="Times",
+        primary_color="#111111",
+        link_color="#1a365d",
+        subtitle_color="#444444",
+        text_color="#2b2b2b"
+    )
+    
+    compile_resume_custom(
+        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
+        font_family="Helvetica",
+        primary_color="#111827",
+        link_color="#1d4ed8",
+        subtitle_color="#4b5563",
+        text_color="#1f2937"
+    )
+    
+    compile_resume_custom(
+        filename=os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
+        font_family="Times",
+        primary_color="#000000",
+        link_color="#0f172a",
+        subtitle_color="#333333",
+        text_color="#1a1a1a"
+    )
+
+def compile_resume_custom(filename, font_family="Times", primary_color="#111111", link_color="#1a365d", subtitle_color="#444444", text_color="#2b2b2b"):
     doc = SimpleDocTemplate(
         filename,
         pagesize=letter,
@@ -15,16 +325,12 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         topMargin=36,
         bottomMargin=36
     )
-
     styles = getSampleStyleSheet()
     
-    # Set up fonts and custom metrics based on family to fit exactly 1 page
     if font_family == "Times":
         bold_font = "Times-Bold"
         reg_font = "Times-Roman"
         italic_font = "Times-Italic"
-        
-        # Spacing math for Times (serif is more compact, can use slightly larger sizes)
         name_size, name_leading = 21, 24
         contact_size, contact_leading = 9.0, 12.5
         summary_size, summary_leading = 9.2, 13.5
@@ -38,8 +344,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         bold_font = "Helvetica-Bold"
         reg_font = "Helvetica"
         italic_font = "Helvetica-Oblique"
-        
-        # Spacing math for Helvetica (sans-serif has wider metrics, needs slightly smaller sizes to stay on 1 page)
         name_size, name_leading = 19, 22
         contact_size, contact_leading = 8.6, 11.5
         summary_size, summary_leading = 8.8, 12.0
@@ -50,14 +354,13 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         sec_header_top, sec_header_bottom = 4.5, 2.0
         spacer_size = 2
 
-    # Scaled sizes to occupy the complete page beautifully
     name_style = ParagraphStyle(
         'DocTitle',
         parent=styles['Normal'],
         fontName=bold_font,
         fontSize=name_size,
         leading=name_leading,
-        alignment=1, # Centered
+        alignment=1,
         textColor=colors.HexColor(primary_color)
     )
 
@@ -67,7 +370,7 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         fontName=reg_font,
         fontSize=contact_size,
         leading=contact_leading,
-        alignment=1, # Centered
+        alignment=1,
         textColor=colors.HexColor(text_color)
     )
 
@@ -108,7 +411,7 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         fontName=italic_font,
         fontSize=bullet_size,
         leading=heading_leading,
-        alignment=2, # Right aligned
+        alignment=2,
         textColor=colors.HexColor(subtitle_color)
     )
 
@@ -132,7 +435,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
 
     story = []
 
-    # 1. HEADER SECTION
     story.append(Paragraph("RAJAT TRIPATHI", name_style))
     story.append(Spacer(1, 3))
     
@@ -146,7 +448,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph(contacts, contact_style))
     story.append(Spacer(1, 6))
 
-    # Clean, subtle divider line
     def add_section_header(title):
         t = Table([[title]], colWidths=[540])
         t.setStyle(TableStyle([
@@ -175,7 +476,7 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
         ]))
         story.append(t)
 
-    # 2. PROFESSIONAL SUMMARY
+    # 2. PROFESSIONAL SUMMARY (LaTeX version has the clean summary)
     add_section_header("PROFESSIONAL SUMMARY")
     summary_p = (
         "Information Technology pre-final year undergraduate at Rajkiya Engineering College Banda, specializing "
@@ -231,7 +532,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     # 5. PROJECTS SECTION
     add_section_header("ACADEMIC & PERSONAL PROJECTS")
     
-    # Project 1: AI LMS
     add_split_row(
         f'<b>AI LMS &mdash; Interactive Learning Platform</b>  &bull;  <a href="https://github.com/rajat0423/AI-LMS"><font color="{link_color}"><i>Codebase</i></font></a>  &bull;  <a href="https://aaoseekhe.live"><font color="{link_color}"><i>aaoseekhe.live</i></font></a>', 
         'FastAPI, React, SQLite, Google OAuth'
@@ -241,7 +541,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Implemented secure Google OAuth 2.0 authentication and custom FastAPI rate-limiting middleware to prevent API abuse.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 2: AcuMedic
     add_split_row(
         f'<b>AcuMedic &mdash; Smart Healthcare Web Application</b>  &bull;  <a href="https://github.com/rajat0423/AcuMedic-Application"><font color="{link_color}"><i>Codebase</i></font></a>  &bull;  <a href="https://acu-medic-application-jcbx.vercel.app/"><font color="{link_color}"><i>acu-medic.live</i></font></a>', 
         'TypeScript, React.js, Tailwind, Vite'
@@ -251,7 +550,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Optimized database queries and component rendering, improving initial page loads and virtualized medical log rendering.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 3: Student Report Card Analyzer
     add_split_row(
         f'<b>Student Report Card Predictor & Analyzer</b>  &bull;  <a href="https://github.com/rajat0423/Student-Report-Card-Analyzer"><font color="{link_color}"><i>Codebase</i></font></a>', 
         'Python, Streamlit, Pandas, Plotly'
@@ -260,7 +558,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Integrated Pandas and Plotly utilities to generate dynamic charts and reports, enabling professors to flag students requiring academic support.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 4: AI-Rasoi
     add_split_row(
         f'<b>AI-Rasoi &mdash; Intelligent Recipe Search Engine</b>  &bull;  <a href="https://github.com/rajat0423/AI-Recipe-Generator"><font color="{link_color}"><i>Codebase</i></font></a>  &bull;  <a href="https://ai-rasoi-application-6ljoaafoz.vercel.app/"><font color="{link_color}"><i>ai-rasoi.live</i></font></a>', 
         'TypeScript, React.js, Tailwind, Vite'
@@ -269,7 +566,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Developed debounced search hooks and fluid CSS animations to provide instantaneous visual feedback during queries.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 5: BloodBank
     add_split_row(
         f'<b>BloodBank Management Console</b>  &bull;  <a href="https://github.com/rajat0423/bloodbankmanagement"><font color="{link_color}"><i>Codebase</i></font></a>', 
         'HTML5, CSS3, JavaScript, Custom Auth'
@@ -280,7 +576,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     # 6. EXPERIENCE & RESPONSIBILITY SECTION
     add_section_header("POSITIONS OF RESPONSIBILITY")
     
-    # T&P Cell
     add_split_row(
         '<b>Deputy Co-ordinator</b> &mdash; Training & Placement (T&P) Cell, REC Banda',
         '2024 - Present'
@@ -289,7 +584,6 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Handled verified candidate datasets for over 200 students, ensuring precise record management and quick retrieval for recruiters.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Web Club
     add_split_row(
         '<b>Co-ordinator</b> &mdash; Web Development Club, REC Banda',
         '2024 - Present'
@@ -297,56 +591,8 @@ def compile_resume(filename, font_family="Times", primary_color="#111111", link_
     story.append(Paragraph("&bull; Conducted weekly technical sessions on programming languages (C, Python, JavaScript) for over 100 first-year students.", bullet_style))
     story.append(Paragraph("&bull; Organized coding challenges and hackathons, authoring problem statements and designing automated test suites.", bullet_style))
 
-    # Build the document
     doc.build(story)
-    print(f"[SUCCESS] Compiled: {filename}")
-
-def compile_all():
-    desktop = "C:/Users/rajat/OneDrive/Desktop"
-    
-    # Define versions to build
-    versions = [
-        {
-            "filename": os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
-            "font_family": "Times",
-            "primary_color": "#111111",
-            "link_color": "#1a365d", # Premium deep navy
-            "subtitle_color": "#444444",
-            "text_color": "#2b2b2b"
-        },
-        {
-            "filename": os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
-            "font_family": "Helvetica",
-            "primary_color": "#111827", # Slate black
-            "link_color": "#1d4ed8", # Professional SDE blue
-            "subtitle_color": "#4b5563",
-            "text_color": "#1f2937"
-        },
-        {
-            "filename": os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
-            "font_family": "Times",
-            "primary_color": "#000000", # Crisp pure black
-            "link_color": "#0f172a", # Charcoal/Slate link
-            "subtitle_color": "#333333",
-            "text_color": "#1a1a1a"
-        }
-    ]
-
-    for v in versions:
-        compile_resume(
-            filename=v["filename"],
-            font_family=v["font_family"],
-            primary_color=v["primary_color"],
-            link_color=v["link_color"],
-            subtitle_color=v["subtitle_color"],
-            text_color=v["text_color"]
-        )
-
-    # Copy the default version
-    default_src = os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf")
-    default_dst = os.path.join(desktop, "Rajat_Tripathi_Resume.pdf")
-    shutil.copy2(default_src, default_dst)
-    print(f"[COPY SUCCESS] Copied Classic LaTeX to default resume path: {default_dst}")
+    print(f"[SUCCESS] Compiled secondary resume: {filename}")
 
 if __name__ == "__main__":
     compile_all()

@@ -50,6 +50,7 @@ def audit_file(pdf_path):
 def verify_all():
     desktop = "C:/Users/rajat/OneDrive/Desktop"
     files = [
+        os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf"),
         os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
         os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
         os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
