@@ -155,7 +155,7 @@ export default function App() {
       category: 'frontend',
       tech: ['TypeScript', 'React.js', 'Tailwind CSS', 'Vite', 'REST API'],
       github: 'https://github.com/rajat0423/AcuMedic-Application',
-      demo: 'https://aaoseekhelive.vercel.app/',
+      demo: 'https://acu-medic-application-jcbx.vercel.app/',
     },
     {
       id: 'report',
@@ -174,7 +174,7 @@ export default function App() {
       category: 'frontend',
       tech: ['TypeScript', 'React.js', 'Vite', 'Tailwind CSS'],
       github: 'https://github.com/rajat0423/AI-Recipe-Generator',
-      demo: '#',
+      demo: 'https://ai-rasoi-application-6ljoaafoz.vercel.app/',
     },
     {
       id: 'blood',
@@ -296,7 +296,7 @@ export default function App() {
             <a href="https://github.com/rajat0423" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-xl glassmorphism flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
               <GithubIcon />
             </a>
-            <a href="https://linkedin.com/in/rajat-tripathi-a6217424b" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-xl glassmorphism flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
+            <a href="https://www.linkedin.com/in/rajat-tripathi-a048a5295/" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-xl glassmorphism flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
               <LinkedinIcon />
             </a>
             <a href="mailto:trajat905@gmail.com" className="w-11 h-11 rounded-xl glassmorphism flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
@@ -451,7 +451,12 @@ export default function App() {
           {filteredProjects.map((project) => (
             <div 
               key={project.id} 
-              className={`glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800 hover:border-blue-500/30 transition-all duration-300 hover:-translate-y-1 ${
+              className={`glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800 transition-all duration-500 hover:-translate-y-2 ${
+                project.category === 'fullstack' ? 'hover:border-blue-500/45 hover:shadow-[0_0_30px_rgba(59,130,246,0.18)]' :
+                project.category === 'frontend' ? 'hover:border-purple-500/45 hover:shadow-[0_0_30px_rgba(139,92,246,0.18)]' :
+                project.category === 'python' ? 'hover:border-pink-500/45 hover:shadow-[0_0_30px_rgba(236,72,153,0.18)]' :
+                'hover:border-emerald-500/45 hover:shadow-[0_0_30px_rgba(16,185,129,0.18)]'
+              } ${
                 project.widget ? 'md:col-span-2 lg:col-span-2' : ''
               }`}
             >
@@ -693,12 +698,30 @@ export default function App() {
 
           {/* Toast Notification */}
           {showToast && (
-            <div className="absolute -top-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-bold text-xs tracking-wider uppercase shadow-xl shadow-emerald-500/10 flex items-center gap-2 animate-bounce">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Message Transmitted Successfully! 🚀
-            </div>
+            <>
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-bold text-xs tracking-wider uppercase shadow-xl shadow-emerald-500/10 flex items-center gap-2 animate-bounce z-30">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Message Transmitted Successfully! 🚀
+              </div>
+              <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl z-20">
+                {['🚀', '✨', '🎉', '💻', '🔥', '🏆', '🎯', '🎓'].map((emoji, idx) => (
+                  <span 
+                    key={idx} 
+                    className="absolute text-2xl"
+                    style={{
+                      left: `${8 + idx * 11}%`,
+                      bottom: '15px',
+                      opacity: 0,
+                      animation: `floatUp ${1.8 + idx * 0.2}s cubic-bezier(0.25, 1, 0.5, 1) forwards`,
+                    }}
+                  >
+                    {emoji}
+                  </span>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </section>
