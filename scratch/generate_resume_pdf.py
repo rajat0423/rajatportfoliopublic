@@ -184,7 +184,7 @@ def compile_corporate_resume(filename, spacer_size=2.0, bullet_spaceAfter=1.0):
     
     # Project 1: AI LMS
     add_split_row(
-        '<b>AI LMS &mdash; Aao Seekhe Live</b> | <a href="https://github.com/rajat0423/AI-LMS"><font color="#1d4ed8">Codebase</font></a> | <a href="https://aaoseekhe.live"><font color="#1d4ed8">Live Link</font></a>', 
+        '<b>AI LMS &mdash; Aao Seekhe Live</b> | <a href="https://github.com/rajat0423/AI-LMS"><font color="#1d4ed8">Codebase</font></a> | <a href="https://aaoseekhelive.vercel.app/"><font color="#1d4ed8">Live Link</font></a>', 
         '<i>FastAPI, React.js, SQLite, Google OAuth</i>'
     )
     story.append(Paragraph("&bull; <b>System Architecture:</b> Engineered a split monorepo deploying a React client on Vercel and a containerized FastAPI endpoint securely on Render.", bullet_style))
@@ -192,7 +192,16 @@ def compile_corporate_resume(filename, spacer_size=2.0, bullet_spaceAfter=1.0):
     story.append(Paragraph("&bull; <b>Performance Optimization:</b> Designed secure Google OAuth flows and mapped rate limiters; optimized middleware route exclusions to <b>reduce resource latency by 25%</b> on static calls.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 2: AcuMedic
+    # Project 2: I Am Buddy
+    add_split_row(
+        '<b>I Am Buddy &mdash; Mental Wellness App</b> | <a href="https://github.com/rajat0423/iamBuddy"><font color="#1d4ed8">Codebase</font></a>', 
+        '<i>React.js, Firebase, Framer Motion, Recharts</i>'
+    )
+    story.append(Paragraph("&bull; <b>Interactive Well-being:</b> Designed a mental wellness dashboard with mood check-ins, Recharts analytics graphs, and interactive anxiety-relief breathing visualizers.", bullet_style))
+    story.append(Paragraph("&bull; <b>Cognitive Refocusing:</b> Programmed 4 anxiety-relief mini-games (Memory Grid, Focus Flow, Pattern Echo) with Framer Motion, enabling secure anonymous support logging via Firebase.", bullet_style))
+    story.append(Spacer(1, spacer_size))
+
+    # Project 3: AcuMedic
     add_split_row(
         '<b>AcuMedic &mdash; Smart Healthcare Web App</b> | <a href="https://github.com/rajat0423/AcuMedic-Application"><font color="#1d4ed8">Codebase</font></a> | <a href="https://acu-medic-application-jcbx.vercel.app/"><font color="#1d4ed8">Live Link</font></a>', 
         '<i>TypeScript, React.js, Tailwind, Vite</i>'
@@ -202,7 +211,7 @@ def compile_corporate_resume(filename, spacer_size=2.0, bullet_spaceAfter=1.0):
     story.append(Paragraph("&bull; <b>State Management:</b> Utilized React Hooks to manage multi-role dashboard panels, <b>optimizing browser loading speeds by 30%</b>.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 3: Student Report Card Analyzer
+    # Project 4: Student Report Card Analyzer
     add_split_row(
         '<b>Student Report Predictor & Analyzer</b> | <a href="https://github.com/rajat0423/Student-Report-Card-Analyzer"><font color="#1d4ed8">Codebase</font></a>', 
         '<i>Python, Streamlit, Pandas, Plotly</i>'
@@ -211,21 +220,13 @@ def compile_corporate_resume(filename, spacer_size=2.0, bullet_spaceAfter=1.0):
     story.append(Paragraph("&bull; <b>Weakness Detection:</b> Integrated an interactive grade-prediction model that flags academic weaknesses in real-time, **improving prediction accuracy by 15%**.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
-    # Project 4: AI-Rasoi
+    # Project 5: AI-Rasoi
     add_split_row(
         '<b>AI-Rasoi &mdash; Intelligent Recipe Search Engine</b> | <a href="https://github.com/rajat0423/AI-Recipe-Generator"><font color="#1d4ed8">Codebase</font></a> | <a href="https://ai-rasoi-application-6ljoaafoz.vercel.app/"><font color="#1d4ed8">Live Link</font></a>', 
         '<i>TypeScript, React.js, Tailwind, Vite</i>'
     )
     story.append(Paragraph("&bull; <b>Filtering System:</b> Designed a multi-variable search index enabling users to search recipes based on raw ingredients, complex dietary preferences, and macro metrics.", bullet_style))
     story.append(Paragraph("&bull; <b>UX Optimization:</b> Implemented smooth micro-interactions and transitions, **increasing user session duration by 40%** during testing phases.", bullet_style))
-    story.append(Spacer(1, spacer_size))
-
-    # Project 5: BloodBank
-    add_split_row(
-        '<b>BloodBank Management Console</b> | <a href="https://github.com/rajat0423/bloodbankmanagement"><font color="#1d4ed8">Codebase</font></a>', 
-        '<i>HTML5, CSS3, JavaScript, Custom Auth</i>'
-    )
-    story.append(Paragraph("&bull; <b>Access Control:</b> Structured role-based authorization gates distinguishing Donors, Regional Hospitals, and System Administrators, **reducing log latency by 20%**.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
     # 5. EDUCATION SECTION
@@ -491,12 +492,20 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
     add_section_header("ACADEMIC & PERSONAL PROJECTS")
     
     add_split_row(
-        f'<b>AI LMS &mdash; Interactive Learning Platform</b>  &bull;  <a href="https://github.com/rajat0423/AI-LMS"><font color="{link_color}"><i>Codebase</i></font></a>  &bull;  <a href="https://aaoseekhe.live"><font color="{link_color}"><i>aaoseekhe.live</i></font></a>', 
+        f'<b>AI LMS &mdash; Interactive Learning Platform</b>  &bull;  <a href="https://github.com/rajat0423/AI-LMS"><font color="{link_color}"><i>Codebase</i></font></a>  &bull;  <a href="https://aaoseekhelive.vercel.app/"><font color="{link_color}"><i>aaoseekhelive.vercel.app</i></font></a>', 
         'FastAPI, React, SQLite, Google OAuth'
     )
     story.append(Paragraph("&bull; Developed a full-stack learning management system using a React frontend on Vercel and a containerized Python/FastAPI backend on Render.", bullet_style))
     story.append(Paragraph("&bull; Engineered automated database seeding and migration scripts for SQLite, eliminating local environment synchronization overhead.", bullet_style))
     story.append(Paragraph("&bull; Implemented secure Google OAuth 2.0 authentication and custom FastAPI rate-limiting middleware to prevent API abuse.", bullet_style))
+    story.append(Spacer(1, spacer_size))
+
+    add_split_row(
+        f'<b>I Am Buddy &mdash; Mental Wellness Companion</b>  &bull;  <a href="https://github.com/rajat0423/iamBuddy"><font color="{link_color}"><i>Codebase</i></font></a>', 
+        'React, Firebase, Framer Motion, Recharts'
+    )
+    story.append(Paragraph("&bull; Designed a mental wellness companion dashboard featuring mood trackers, Recharts analytics logs, and responsive anxiety-relief breathing simulators.", bullet_style))
+    story.append(Paragraph("&bull; Integrated Firebase Auth and Firestore for real-time anonymous journal logs and built 4 cognitive mini-games using Framer Motion.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
     add_split_row(
@@ -522,13 +531,6 @@ def compile_resume_custom(filename, font_family="Times", primary_color="#111111"
     )
     story.append(Paragraph("&bull; Built a recipe discovery application featuring multi-ingredient filtering, dietary preference sorting, and responsive card-based interfaces.", bullet_style))
     story.append(Paragraph("&bull; Developed debounced search hooks and fluid CSS animations to provide instantaneous visual feedback during queries.", bullet_style))
-    story.append(Spacer(1, spacer_size))
-
-    add_split_row(
-        f'<b>BloodBank Management Console</b>  &bull;  <a href="https://github.com/rajat0423/bloodbankmanagement"><font color="{link_color}"><i>Codebase</i></font></a>', 
-        'HTML5, CSS3, JavaScript, Custom Auth'
-    )
-    story.append(Paragraph("&bull; Designed a role-based console (Donors, Hospitals, Admins) utilizing custom session management and vanilla JavaScript for quick updates.", bullet_style))
     story.append(Spacer(1, spacer_size))
 
     # 6. EXPERIENCE & RESPONSIBILITY SECTION
@@ -586,45 +588,55 @@ def optimize_and_compile(compile_func, filename, *args, **kwargs):
 
 def compile_all():
     desktop = "C:/Users/rajat/OneDrive/Desktop"
+    resumes_dir = "C:/Users/rajat/OneDrive/Desktop/resumes"
+    os.makedirs(resumes_dir, exist_ok=True)
     
     # 1. Compile and optimize Corporate Blue (Default primary)
-    primary_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume.pdf")
+    primary_pdf = os.path.join(resumes_dir, "Rajat_Tripathi_Resume.pdf")
     optimize_and_compile(compile_corporate_resume, primary_pdf)
+    shutil.copy2(primary_pdf, os.path.join(desktop, "Rajat_Tripathi_Resume.pdf"))
     
-    corporate_pdf = os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf")
+    corporate_pdf = os.path.join(resumes_dir, "Rajat_Tripathi_Resume_Corporate_Blue.pdf")
     shutil.copy2(primary_pdf, corporate_pdf)
-    print(f"[COPY SUCCESS] Copied Corporate Blue to: {corporate_pdf}")
+    shutil.copy2(primary_pdf, os.path.join(desktop, "Rajat_Tripathi_Resume_Corporate_Blue.pdf"))
+    print(f"[COPY SUCCESS] Copied Corporate Blue")
     
     # 2. Compile and optimize other versions
+    classic_pdf = os.path.join(resumes_dir, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf")
     optimize_and_compile(
         compile_resume_custom,
-        os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"),
+        classic_pdf,
         font_family="Times",
         primary_color="#111111",
         link_color="#1a365d",
         subtitle_color="#444444",
         text_color="#2b2b2b"
     )
+    shutil.copy2(classic_pdf, os.path.join(desktop, "Rajat_Tripathi_Resume_Classic_LaTeX.pdf"))
     
+    modern_pdf = os.path.join(resumes_dir, "Rajat_Tripathi_Resume_Modern_Sans.pdf")
     optimize_and_compile(
         compile_resume_custom,
-        os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"),
+        modern_pdf,
         font_family="Helvetica",
         primary_color="#111827",
         link_color="#1d4ed8",
         subtitle_color="#4b5563",
         text_color="#1f2937"
     )
+    shutil.copy2(modern_pdf, os.path.join(desktop, "Rajat_Tripathi_Resume_Modern_Sans.pdf"))
     
+    exec_pdf = os.path.join(resumes_dir, "Rajat_Tripathi_Resume_Executive.pdf")
     optimize_and_compile(
         compile_resume_custom,
-        os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"),
+        exec_pdf,
         font_family="Times",
         primary_color="#000000",
         link_color="#0f172a",
         subtitle_color="#333333",
         text_color="#1a1a1a"
     )
+    shutil.copy2(exec_pdf, os.path.join(desktop, "Rajat_Tripathi_Resume_Executive.pdf"))
 
 if __name__ == "__main__":
     compile_all()

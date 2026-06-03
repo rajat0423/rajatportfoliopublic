@@ -146,7 +146,16 @@ export default function App() {
       category: 'fullstack',
       tech: ['React.js', 'FastAPI', 'SQLite', 'Tailwind', 'Google OAuth'],
       github: 'https://github.com/rajat0423/AI-LMS',
-      demo: 'https://aaoseekhe.live',
+      demo: 'https://aaoseekhelive.vercel.app/',
+    },
+    {
+      id: 'buddy',
+      title: 'I Am Buddy — Mental Wellness Companion',
+      description: 'A comprehensive companion application supporting mental well-being. Integrates interactive anxiety-relief breathing visualizers, retro cognitive games, healing sound therapy nodes, and anonymous support logs with real-time Firebase syncing.',
+      category: 'fullstack',
+      tech: ['React.js', 'Firebase', 'Framer Motion', 'Recharts', 'Tailwind CSS'],
+      github: 'https://github.com/rajat0423/iamBuddy',
+      demo: '#',
     },
     {
       id: 'medic',
